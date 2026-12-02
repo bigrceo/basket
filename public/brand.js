@@ -6,7 +6,7 @@ window.BRAND={
   accent:'#FF5B1F',
   x:'https://x.com/basket_ely',
   github:'https://github.com/bigrceo/basket',
-  ca:'', /* set by scripts/set-ca.sh */
+  ca:'0x3a52bfe5c1c9821ea91c707467c386ae437ef500', /* set by scripts/set-ca.sh */
   chain:'elysium'
 };
 window.BRAND.mark='<path d="M6 30h52l-6 28H12z"/><rect x="16" y="6" width="8" height="20"/><rect x="28" y="12" width="8" height="14"/><rect x="40" y="2" width="8" height="24"/>';
