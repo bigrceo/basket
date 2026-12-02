@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#0A0706;font-family:Inter,sans-serif;color:#F4EEEA}
+.c{position:relative;overflow:hidden}
+#avatar{width:400px;height:400px;background:#FF5B1F;display:flex;align-items:center;justify-content:center}
+#avatar svg{width:250px;height:250px}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgb(255 91 31 / .22) 1.4px,transparent 1.8px);background-size:20px 20px}
+.weave{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgb(0 0 0 / .07) 0 3px,transparent 3px 30px),repeating-linear-gradient(-45deg,rgb(0 0 0 / .07) 0 3px,transparent 3px 30px)}
+#banner{width:1500px;height:500px;background:#FF5B1F;color:#0A0706}
+#banner h1{position:absolute;right:70px;top:70px;margin:0;font:700 92px/0.95 'Space Grotesk';letter-spacing:-4px;text-align:right}
+#banner .dom{position:absolute;right:74px;bottom:56px;font:600 22px Inter;letter-spacing:1px}
+.card{position:absolute;background:#0A0706;color:#F4EEEA;border:2px solid #0A0706;box-shadow:16px 16px 0 rgb(0 0 0 / .18);font-size:15px}
+.card .ph{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #2A1E18;font-size:11px;letter-spacing:1.2px;color:#9A8A82;font-weight:600}
+.card table{border-collapse:collapse;width:100%}.card td{padding:9px 16px;border-bottom:1px solid #1B1310;text-align:right}.card td:first-child{text-align:left;display:flex;gap:10px;align-items:center;font:700 15px 'Space Grotesk'}
+.card img{width:22px;height:22px;border-radius:50%}.up{color:#4FD88A}.down{color:#FF6B78}
+#og{width:1200px;height:630px}
+#og h1{position:relative;font:700 110px/0.95 'Space Grotesk';letter-spacing:-5px;margin:0;padding:80px 70px 0}#og h1 em{color:#FF5B1F;font-style:normal}
+#og .dom{position:absolute;left:74px;bottom:60px;font:600 22px Inter;color:#9A8A82;letter-spacing:1px}
+</style></head><body>
+<div id="avatar" class="c"></div>
+<div id="banner" class="c"><div class="weave"></div><div class="card" id="bc" style="left:330px;top:60px;width:520px;transform:rotate(-3deg)"></div><h1>Buy the Mag 7<br>in one click.</h1><div class="dom" id="dom1"></div></div>
+<div id="og" class="c"><div class="dots"></div><h1>Buy the <em>Mag 7</em><br>in one click.</h1><div class="card" id="oc" style="right:60px;bottom:-30px;width:470px;transform:rotate(-3deg);border-color:#FF5B1F"></div><div class="dom" id="dom2"></div></div>
+<script>
+const MARK=`<path d="M6 30h52l-6 28H12z"/><rect x="16" y="6" width="8" height="20"/><rect x="28" y="12" width="8" height="14"/><rect x="40" y="2" width="8" height="24"/>`;
+document.getElementById('avatar').innerHTML=`<svg viewBox="0 0 64 64"><g fill="#0A0706">${MARK}</g><g fill="#FF5B1F"><rect x="8" y="38" width="48" height="3.5"/><rect x="10" y="47" width="44" height="3.5"/></g></svg>`;
+const DOM=new URLSearchParams(location.search).get('dom')||'basket.qubit-web.workers.dev';
+dom1.textContent=dom2.textContent=DOM;
+(async()=>{const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs',dex:'xyz'})}).then(r=>r.json());
+const m={};r[0].universe.forEach((u,i)=>m[u.name]=r[1][i]);let tot=0;
+const rows=['NVDA','AAPL','MSFT','GOOGL','AMZN','META','TSLA'].map(t=>{const c=m['xyz:'+t],ch=c.markPx/c.prevDayPx-1;tot+=ch/7;return `<tr><td><img src="http://localhost:4317/logos/${t}.svg">${t}</td><td>$${(+c.markPx).toFixed(2)}</td><td class="${ch>=0?'up':'down'}">${ch>=0?'+':''}${(ch*100).toFixed(2)}%</td></tr>`}).join('');
+const html=s=>`<div class="ph"><span style="color:#F4EEEA">MAG 7 · EQUAL WEIGHT</span><span class="${tot>=0?'up':'down'}">BASKET ${tot>=0?'+':''}${(tot*100).toFixed(2)}%</span></div><table>${s}</table>`;
+bc.innerHTML=html(rows);oc.innerHTML=html(rows);document.title='ready';})();
+</script></body></html>
