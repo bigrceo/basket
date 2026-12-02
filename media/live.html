@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0A0706}
+#s{position:absolute;inset:0;overflow:hidden;font-family:'Space Grotesk',sans-serif;color:#F4EEEA}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgb(255 91 31 / .25) 2px,transparent 2.6px);background-size:28px 28px}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:700;letter-spacing:-.05em;line-height:.92}
+.tl{position:absolute;left:120px;top:110px;font-weight:700;letter-spacing:-.04em;line-height:.95}
+.lg{position:absolute;width:150px;height:150px;border-radius:50%}
+.rule{position:absolute;left:0;right:0;height:3px;background:currentColor}
+.card{position:absolute;background:#0A0706;border:3px solid #FF5B1F;font-family:Inter;color:#F4EEEA}
+.card .ph{display:flex;justify-content:space-between;padding:22px 30px;border-bottom:2px solid #2A1E18;font-size:20px;letter-spacing:2px;color:#9A8A82;font-weight:600}
+.r{display:flex;align-items:center;gap:20px;padding:16px 30px;border-bottom:2px solid #1B1310;font-size:30px}
+.r img{width:44px;height:44px;border-radius:50%}.r b{font-family:'Space Grotesk';width:160px}.r span{margin-left:auto}
+.up{color:#4FD88A}.down{color:#FF6B78}
+</style></head><body><div id="s"></div><script>
+const O='#FF5B1F',K='#0A0706',I='#F4EEEA';
+const T7=['NVDA','AAPL','MSFT','GOOGL','AMZN','META','TSLA'];
+const MARK=`<path d="M6 30h52l-6 28H12z"/><rect x="16" y="6" width="8" height="20"/><rect x="28" y="12" width="8" height="14"/><rect x="40" y="2" width="8" height="24"/>`;
+const logo=(fg,bg)=>`<svg viewBox="0 0 64 64"><g fill="${fg}">${MARK}</g><g fill="${bg}"><rect x="8" y="38" width="48" height="3.5"/><rect x="10" y="47" width="44" height="3.5"/></g></svg>`;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const G='#%&@$*!?/\\<>[]{}=+0123456789';
+function scr(txt,p,seed){const n=txt.length,k=Math.floor(ease(p)*n*1.15);let o='';for(let i=0;i<n;i++){const c=txt[i];if(c===' '||c==='\n'||i<k)o+=c;else o+=G[(i*7+seed*13)%G.length];}return o.replace(/\n/g,'<br>')}
+let D={rows:[],tot:0,pts:[]};
+async function load(){const post=b=>fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const [m,c]=await post({type:'metaAndAssetCtxs',dex:'xyz'});const mm={};m.universe.forEach((u,i)=>mm[u.name]=c[i]);
+D.rows=T7.map(t=>{const x=mm['xyz:'+t];return{t,px:+x.markPx,ch:x.markPx/x.prevDayPx-1}});D.tot=D.rows.reduce((s,r)=>s+r.ch/7,0);
+const all=await Promise.all(T7.map(t=>post({type:'candleSnapshot',req:{coin:'xyz:'+t,interval:'1h',startTime:Date.now()-7*864e5}})));
+const maps=all.map(a=>new Map(a.map(k=>[k.t,+k.c])));const ts=[...maps[0].keys()].filter(t=>maps.every(m=>m.has(t))).sort((a,b)=>a-b);const base=maps.map(m=>m.get(ts[0]));
+D.pts=ts.map(t=>100*maps.reduce((s,m,i)=>s+m.get(t)/base[i]/7,0));
+await Promise.all(T7.map(t=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src='http://localhost:4317/logos/'+t+'.svg'})));
+await document.fonts.ready;document.title='ready'}
+const pct=v=>(v>=0?'+':'')+(v*100).toFixed(2)+'%';
+// scenes: [start, end, fn(local t, dur)]
+const S=[
+[0,1.6,(t)=>`<div style="position:absolute;inset:0;background:${K}"></div><div class="dots" style="opacity:${ease(t*2)}"></div><div class="big" style="top:420px;font-size:200px">${scr('The Mag 7.',t*2.5,1)}</div>`],
+[1.6,3.2,(t)=>`<div style="position:absolute;inset:0;background:${I};color:${K}"></div><div class="tl" style="color:${K};font-size:150px">${scr('The seven stocks\nrunning the market.',t*2,2)}</div>`],
+[3.2,5.3,(t)=>{const i=Math.min(6,Math.floor(t/0.3)),bg=[O,K,I][i%3],fg=bg===I?K:bg===O?K:I;return `<div style="position:absolute;inset:0;background:${bg}"></div><img src="http://localhost:4317/logos/${T7[i]}.svg" style="position:absolute;left:810px;top:250px;width:300px;height:300px;border-radius:50%;transform:scale(${eb((t-i*.3)/.18)})"><div class="big" style="top:640px;font-size:200px;color:${fg}">${T7[i]}</div><div style="position:absolute;right:80px;bottom:60px;font:600 34px Inter;color:${fg}">${i+1}/7</div>`}],
+[5.3,7.1,(t)=>`<div style="position:absolute;inset:0;background:${K}"></div>${T7.map((s,i)=>`<img class="lg" src="http://localhost:4317/logos/${s}.svg" style="left:${130+i*240}px;top:${465+Math.sin(t*6+i)*14}px;transform:scale(${eb((t-i*.06)/.35)})">`).join('')}<div class="big" style="top:150px;font-size:120px">${scr('Seven apps. Seven fees.',t*2.2,3)}</div><div class="big" style="top:780px;font-size:90px;color:#9A8A82">${scr('Seven clicks.',(t-.6)*2.4,4)}</div>`],
+[7.1,8.4,(t)=>`<div style="position:absolute;inset:0;background:${I};color:${K}"></div><div class="rule" style="top:330px;color:${K}"></div><div class="rule" style="top:760px;color:${K}"></div><div class="big" style="top:380px;font-size:400px;color:${K};transform:scale(${1+t*.05})">ONE.</div>`],
+[8.4,11,(t)=>{const fall=T7.map((s,i)=>{const p=ease((t-i*.12)/.55),x=560+i*114,y=-200+p*560;return `<img class="lg" src="http://localhost:4317/logos/${s}.svg" style="width:120px;height:120px;left:${x}px;top:${y}px;opacity:${p<1?1:Math.max(0,1-(t-i*.12-.55)*6)}">`}).join('');
+return `<div style="position:absolute;inset:0;background:${O}"></div>${fall}<div style="position:absolute;left:660px;top:330px;width:600px;height:600px">${logo(K,O)}</div><div class="big" style="top:930px;font-size:80px;color:${K}">${scr('Seven stocks. One basket.',(t-.9)*2,5)}</div>`}],
+[11,14.2,(t)=>`<div style="position:absolute;inset:0;background:${K}"></div><div class="dots" style="opacity:.6"></div><div class="tl" style="font-size:96px;top:100px">${scr('Priced on HL marks\nfrom HyperCore.',t*2,6)}</div><div class="card" style="left:1000px;top:${120+(1-ease(t*1.5))*700}px;width:780px;transform:rotate(-3deg)"><div class="ph"><span style="color:${I}">MAG 7 · EQUAL WEIGHT</span><span class="${D.tot>=0?'up':'down'}">BASKET ${pct(D.tot*ease((t-.6)/1.4))}</span></div>${D.rows.map((r,i)=>`<div class="r" style="opacity:${ease((t-.4-i*.07)/.3)}"><img src="http://localhost:4317/logos/${r.t}.svg"><b>${r.t}</b><span>$${r.px.toFixed(2)}</span><span class="${r.ch>=0?'up':'down'}" style="margin-left:40px;width:150px;text-align:right">${pct(r.ch)}</span></div>`).join('')}</div>`],
+[14.2,17.4,(t)=>{const n=D.pts.length,k=Math.max(2,Math.floor(ease(t/2.2)*n)),lo=Math.min(...D.pts)-.5,hi=Math.max(...D.pts)+.5,X=i=>120+i/(n-1)*1680,Y=v=>980-(v-lo)/(hi-lo)*560;const pts=D.pts.slice(0,k);const d=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');const r=pts[k-1]/100-1;
+return `<div style="position:absolute;inset:0;background:${K}"></div><svg width="1920" height="1080" style="position:absolute;inset:0"><line x1="120" x2="1800" y1="${Y(100)}" y2="${Y(100)}" stroke="#9A8A82" stroke-dasharray="10 10" stroke-width="2"/><path d="${d} L${X(k-1)} 1000 L120 1000Z" fill="${O}" opacity=".15"/><path d="${d}" fill="none" stroke="${O}" stroke-width="6"/><rect x="${X(k-1)-12}" y="${Y(pts[k-1])-12}" width="24" height="24" fill="${O}"/></svg><div class="tl" style="font-size:80px;color:#9A8A82;top:90px">${scr('The basket, 7 days.',t*2.5,7)}</div><div class="tl" style="top:190px;font-size:200px" class="${r>=0?'up':'down'}"><span class="${r>=0?'up':'down'}">${pct(r)}</span></div>`}],
+[17.4,18.3,(t)=>`<div style="position:absolute;inset:0;background:${I}"></div><div class="big" style="top:340px;font-size:380px;color:${K}">LIVE.</div>`],
+[18.3,19.2,(t)=>`<div style="position:absolute;inset:0;background:${O}"></div><div class="big" style="top:340px;font-size:380px;color:${K}">24/7.</div>`],
+[19.2,20.4,(t)=>`<div style="position:absolute;inset:0;background:${K}"></div><div class="dots"></div><div class="big" style="top:360px;font-size:190px">${scr('One ticker.',t*2.5,8)}</div>`],
+[20.4,24,(t)=>`<div style="position:absolute;inset:0;background:${K}"></div><div class="dots" style="opacity:.5"></div><div style="position:absolute;left:810px;top:${230+(1-eb(t/.5))*80}px;width:300px;height:300px;background:${O};transform:scale(${eb(t/.5)})"><img src="http://localhost:4317/art/logo.png" style="width:100%;height:100%;display:block"></div><div class="big" style="top:600px;font-size:120px">${scr('$BASKET is live on Elysium.',(t-.3)*2.5,9)}</div><div class="big" style="top:800px;font:600 46px Inter;color:#9A8A82;letter-spacing:0">${scr('mag7basket.xyz',(t-.8)*1.6,10)}</div>`],
+];
+window.render=t=>{for(const [a,b,f] of S)if(t>=a&&t<b){document.getElementById('s').innerHTML=f(t-a,b-a);return}};
+window.DUR=24;load();
+</script></body></html>

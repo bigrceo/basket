@@ -2,10 +2,10 @@
 <title>BRAND — The Mag 7 stock perps on Hyperliquid, as one live basket.</title>
 <meta name="description" content="NVDA, AAPL, MSFT, GOOGL, AMZN, META and TSLA in one equal-weight basket, priced live on Hyperliquid stock perp marks from HyperCore. Open source, on Elysium.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.png"><meta name="theme-color" content="#000000">
 <meta property="og:title" content="The Mag 7 stock perps on Hyperliquid, as one live basket."><meta property="og:image" content="https://basket.qubit-web.workers.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://basket.qubit-web.workers.dev/og.png">
-<link rel="stylesheet" href="/home.css?v=1"></head><body>
+<link rel="stylesheet" href="/home.css?v=2"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><a href="/" class="brand" aria-label="Home"></a>
 <nav class="links" aria-label="Main"><a href="#basket">Basket</a><a href="#why">Why</a><a href="#features">Performance</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
@@ -13,15 +13,14 @@
 <a class="b w sm" href="#basket">Open basket</a></header>
 
 <main id="main">
-<section class="hero"><div class="rays" aria-hidden="true"></div><div class="c">
-<span class="eb rv"><i></i>Live on Hyperliquid stock perps</span>
+<section class="hero"><div class="rays" aria-hidden="true"></div><div class="hero-in"><div class="c">
 <h1 class="serif rv d1">The Mag 7 in <em>one basket</em></h1>
 <p class="lead rv d2">NVDA, AAPL, MSFT, GOOGL, AMZN, META and TSLA. One equal-weight basket, priced on HL marks from HyperCore every five seconds, on Elysium.</p>
 <div class="ctas rv d3"><a class="b o" href="#basket">See the basket <svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a><a class="b g" href="https://github.com/bigrceo/basket" target="_blank" rel="noopener">Read the code <svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></div>
 <p class="live rv d3" id="proof"><span class="skel"></span></p>
-<div class="stage" id="basket"><div class="glow-art" aria-hidden="true"></div>
+</div></div><div class="c"><div class="stage" id="basket"><div class="glow-art" aria-hidden="true"></div>
 <div class="app rv"><div class="app-in">
-<div class="bar"><div class="k"><span>Mag 7 basket · 24h</span><b id="tickN">…</b></div><div class="k hide-s"><span>Weighting</span><b>1/7 each</b></div><div class="k hide-s"><span>Source</span><b>HyperCore · dex xyz</b></div><div class="dot"><i></i><span id="upd">Live</span></div></div>
+<div class="bar"><div class="k"><span>Mag 7 basket · 24h</span><b id="tickN">…</b></div><div class="k hide-s"><span>Weighting</span><b>1/7 each</b></div><div class="k hide-s"><span>Source</span><b>HyperCore · dex xyz</b></div><span id="upd" hidden></span></div>
 <div class="cols"><div style="overflow-x:auto"><table class="feed"><thead><tr><th>Stock</th><th class="r">HL mark</th><th class="r">24h</th><th class="r">In basket</th><th class="r hide-s">Perp vol</th></tr></thead><tbody id="rows"><tr><td colspan="5"><span class="skel"></span></td></tr></tbody><tfoot><tr><td>Basket</td><td></td><td></td><td class="r" id="tot">–</td><td class="hide-s"></td></tr></tfoot></table></div>
 <div class="mini"><small>Basket · last 24h</small><div class="big" id="miniChg"><span class="skel"></span></div><canvas id="mini" aria-label="Basket over the last 24 hours"></canvas></div></div>
 </div></div></div></div></section>
@@ -29,7 +28,7 @@
 <section class="trust"><div class="c"><p class="rv">Priced live from the Hyperliquid stock perps on HyperCore</p></div><div class="mq rv" aria-label="Live prices"><div class="t" id="marq"><span>Loading HL marks…</span></div></div></section>
 
 <section class="sec" id="why"><div class="c">
-<div class="head"><span class="eb rv"><i></i>Why the basket</span><h2 class="h2 serif rv d1">Seven trades, read as one</h2><p class="lead rv d2">The Mag 7 move the market together. BASKET shows the whole move in one number, straight from Hyperliquid.</p></div>
+<div class="head"><h2 class="h2 serif rv d1">Seven trades, read as one</h2><p class="lead rv d2">The Mag 7 move the market together. BASKET shows the whole move in one number, straight from Hyperliquid.</p></div>
 <div class="why">
 <div><div class="note rv"><h4>HL marks, live<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></h4><p>Mark prices for the seven stock perps, read from HyperCore every five seconds.</p></div>
 <div class="note rv d1"><h4>Equal weight<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg></h4><p>Each stock counts for one seventh. Nvidia can't carry the basket alone.</p></div></div>
@@ -39,7 +38,7 @@
 </div></div></section>
 
 <section class="sec" id="features" style="padding-top:40px"><div class="c">
-<div class="head"><span class="eb rv"><i></i>Performance</span><h2 class="h2 serif rv d1">The whole basket, one line</h2><p class="lead rv d2">The seven perps' closes from Hyperliquid candles, rebased to 100 and averaged.</p></div>
+<div class="head"><h2 class="h2 serif rv d1">The whole basket, one line</h2><p class="lead rv d2">The seven perps' closes from Hyperliquid candles, rebased to 100 and averaged.</p></div>
 <div class="bento">
 <div class="card rv"><h4>Basket index</h4><p id="chg">Loading…</p><div class="seg" role="group" aria-label="Range"><button data-r="24H">24H</button><button data-r="7D" aria-pressed="true">7D</button><button data-r="30D">30D</button></div><div class="chartwrap"><canvas id="chart" aria-label="Basket index chart"></canvas><div class="tip" id="tip"></div></div></div>
 <div class="card glow movers rv d1"><div class="rays-s" aria-hidden="true"></div><div class="stats"><div class="stat"><div class="big up" id="sBest"><span class="skel"></span></div><span id="sBestL">top mover, 24h</span></div><div class="stat"><div class="big down" id="sWorst"><span class="skel"></span></div><span id="sWorstL">laggard, 24h</span></div><div class="stat"><div class="big" id="sVol"><span class="skel"></span></div><span>traded on the seven perps, 24h</span></div></div><h4 style="position:relative">Who's carrying it today</h4><p style="position:relative">Mark vs previous day, HyperCore.</p></div>
@@ -47,7 +46,7 @@
 
 <section class="sec" id="how" style="padding-top:40px"><div class="c how">
 <div class="sticky rv"><h3>Check every number</h3><p>The code that builds the basket is public. Read it, run it, compare it with Hyperliquid.</p><a class="b o" href="https://github.com/bigrceo/basket" target="_blank" rel="noopener">Open on GitHub</a></div>
-<div class="steps"><span class="eb rv"><i></i>How it works</span><h2 class="h2 serif rv d1" style="margin-top:18px">How the basket is built</h2>
+<div class="steps"><h2 class="h2 serif rv d1" style="margin-top:18px">How the basket is built</h2>
 <div class="s rv"><h3>1. Seven Hyperliquid stock perps</h3><p>NVDA to TSLA trade as HIP-3 perps on HyperCore, on the dex "xyz".</p><div class="shot"><div class="logos7"><div><img src="/logos/NVDA.svg" alt="">NVDA</div><div><img src="/logos/AAPL.svg" alt="">AAPL</div><div><img src="/logos/MSFT.svg" alt="">MSFT</div><div><img src="/logos/GOOGL.svg" alt="">GOOGL</div><div><img src="/logos/AMZN.svg" alt="">AMZN</div><div><img src="/logos/META.svg" alt="">META</div><div><img src="/logos/TSLA.svg" alt="">TSLA</div></div></div></div>
 <div class="s rv"><h3>2. Read the HL marks</h3><p>Your browser calls the public Hyperliquid info API directly.</p><div class="shot"><pre class="code">POST api.hyperliquid.xyz/info
 { "type": <b>"metaAndAssetCtxs"</b>, "dex": <b>"xyz"</b> }
@@ -56,7 +55,7 @@
 </div></div></section>
 
 <section class="sec" id="faq" style="padding-top:40px"><div class="c">
-<div class="head"><span class="eb rv"><i></i>FAQ</span><h2 class="h2 serif rv d1">Questions</h2></div>
+<div class="head"><h2 class="h2 serif rv d1">Questions</h2></div>
 <div class="faq rv">
 <details><summary>Where do the prices come from?</summary><p>From the Hyperliquid info API, on the HIP-3 perp dex "xyz" deployed by trade.xyz. Your browser reads it directly.</p></details>
 <details><summary>Why equal weight?</summary><p>So the basket is the Mag 7, not just Nvidia. Each stock moves the basket by one seventh of its daily change.</p></details>
@@ -64,7 +63,7 @@
 <details><summary>Does $BASKET hold the stocks?</summary><p>No. $BASKET is a memecoin on Elysium. It does not hold the stocks or the perps and does not pay their returns.</p></details>
 </div></div></section>
 
-<section class="final"><div class="c"><span class="eb rv"><i></i>Live now</span><h2 class="serif rv d1">Watch the Mag 7 move as one basket</h2><div class="ctas rv d2"><a class="b o" href="#basket">See the basket</a><a class="b g" href="https://github.com/bigrceo/basket" target="_blank" rel="noopener">Read the code</a></div></div><div class="orb" aria-hidden="true"></div></section>
+<section class="final"><div class="c"><h2 class="serif rv d1">Watch the Mag 7 move as one basket</h2><div class="ctas rv d2"><a class="b o" href="#basket">See the basket</a><a class="b g" href="https://github.com/bigrceo/basket" target="_blank" rel="noopener">Read the code</a></div></div><div class="orb" aria-hidden="true"></div></section>
 </main>
 
 <footer class="ft"><div class="c">
