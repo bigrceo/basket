@@ -17,6 +17,7 @@ async function quotes(){
   return{rows,basket:rows.reduce((s,r)=>s+r.ch*W,0),vol:rows.reduce((s,r)=>s+r.vol,0)};
 }
 function render(d){
+  if(window.onBasket)try{window.onBasket(d)}catch(e){}
   cls(set('tickN',pct(d.basket)),d.basket);
   const s=[...d.rows].sort((a,b)=>b.ch-a.ch),best=s[0],worst=s[s.length-1];
   set('proof',`<b>${big(d.vol)}</b> traded on the seven Mag 7 perps in 24h. Best today: <b>${best.t} ${pct(best.ch)}</b>. Read live from HyperCore.`);
@@ -30,7 +31,7 @@ function render(d){
   cls(set('tot',pct(d.basket)),d.basket);
   set('upd','LIVE · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}));
   if($('marq')&&!marqDone){marqDone=true}
-  if($('marq')){const one=d.rows.map(r=>`<span><img src="/logos/${r.t}.svg" alt=""><b>${r.t}</b> ${usd(r.px)} <span class="${r.ch>=0?'up':'down'}">${pct(r.ch)}</span></span>`).join('')+`<span><b>BASKET</b> <span class="${d.basket>=0?'up':'down'}">${pct(d.basket)}</span></span>`;set('marq',one+one)}
+  if($('marq')){const one=d.rows.map(r=>`<span><img src="/logos/${r.t}.svg" alt=""><b>${r.t}</b> ${usd(r.px)} <span class="${r.ch>=0?'up':'down'}">${pct(r.ch)}</span></span>`).join('')+`<span><b>Mag 7 basket</b> <span class="${d.basket>=0?'up':'down'}">${pct(d.basket)}</span></span>`;set('marq',one+one)}
 }
 async function tick(){try{render(await quotes())}catch(e){set('upd','Hyperliquid unreachable, retrying…')}}
 const RANGES={'24H':[864e5,'15m'],'7D':[7*864e5,'1h'],'30D':[30*864e5,'4h']};
