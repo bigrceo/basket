@@ -1,30 +1,28 @@
 # BASKET · pack X (lancement 02/12, 20h15 Paris)
 
 - Nom : BASKET
-- Handles (dans l'ordre) : @basket_ely · @mag7basket · @basketperps
-- Bio : The Mag 7 in one basket. NVDA AAPL MSFT GOOGL AMZN META TSLA, equal weight, priced live from Hyperliquid stock perps on HyperCore. $BASKET on Elysium.
+- Handles : @basket_ely · @mag7basket · @basketperps
+- Bio : The Mag 7 stock perps on Hyperliquid, as one live basket. Priced on HL marks from HyperCore. Open source, live now, on Elysium.
 - Lien : https://mag7basket.xyz
-- Photo de profil : media/avatar.png · Bannière : media/banner.png
 
-## Post 1 — 19h35, avec media/basket-first-post.mp4
+## Post 1 — 19h35, vidéo basket-first-post.mp4 (pas de cashtag)
 
-Buy the Mag 7 in one click.
+Owning the Mag 7 takes seven tickers and seven orders.
 
-NVDA AAPL MSFT GOOGL AMZN META TSLA in one equal-weight basket, priced live from Hyperliquid stock perps.
+BASKET puts NVDA AAPL MSFT GOOGL AMZN META TSLA in one equal-weight basket, priced on Hyperliquid stock perp marks from HyperCore. Live now.
 
-Wall Street is open. The basket is live.
+Open source: github.com/bigrceo/basket
 mag7basket.xyz
 
-$BASKET on Montra at 20:15 Paris.
+Which one is carrying the basket today?
 
-Which one is carrying the basket today? 👇
+## Tweet LIVE — 20h15, épinglé
 
-## Post LIVE — 20h15, en réponse épinglée
+$BASKET is live on Elysium.
 
-$BASKET is live on Montra.
-
-The Mag 7 in one basket, live from Hyperliquid stock perps.
+The Mag 7 stock perps on Hyperliquid, as one live basket.
 
 CA: 0x…
+mag7basket.xyz
 
-Code: github.com/bigrceo/basket
+Only one CA.

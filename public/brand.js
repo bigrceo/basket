@@ -2,7 +2,7 @@
 window.BRAND={
   name:'BASKET',
   ticker:'BASKET',
-  tagline:'Buy the Mag 7 in one click.',
+  tagline:'The Mag 7 stock perps on Hyperliquid, as one live basket.',
   accent:'#FF5B1F',
   x:'https://x.com/basket_ely',
   github:'https://github.com/bigrceo/basket',
@@ -22,6 +22,6 @@ const apply=()=>{d.title=d.title.replace(/BRAND/g,b.name);
 for(const el of d.querySelectorAll('[data-brand]'))el.textContent=b[el.dataset.brand]||el.textContent;
 for(const el of d.querySelectorAll('.brand'))if(!el.querySelector('.logo'))el.insertAdjacentHTML('afterbegin',b.logo);
 for(const el of d.querySelectorAll('[data-social]'))el.innerHTML=social();
-for(const el of d.querySelectorAll('footer[data-site]'))el.innerHTML=`<div class="sf-brand"><b class="sf-name">$${b.ticker}</b><p>${b.tagline}</p></div><nav class="sf-links" aria-label="Footer"><a href="/">The basket</a><a href="/how">How it works</a><a href="/how#tokenomics">Tokenomics</a></nav><div class="sf-social">${social()}</div><p class="sf-small">CA: ${b.ca?`<span class="sf-ca">${b.ca}</span>`:'coming soon'} · Prices: Hyperliquid HIP-3 stock perps (dex xyz), public API. Nothing simulated. $${b.ticker} is a memecoin on Elysium (chain 99901). It does not hold the stocks or the perps. Not financial advice.</p>`;
+for(const el of d.querySelectorAll('footer[data-site]'))el.innerHTML=`<div class="sf-brand"><b class="sf-name">$${b.ticker}</b><p>${b.tagline}</p></div><nav class="sf-links" aria-label="Footer"><a href="/">The basket</a><a href="/how">How it works</a><a href="/how#tokenomics">Tokenomics</a><a href="https://github.com/bigrceo/basket" target="_blank" rel="noopener">Source code</a></nav><div class="sf-social">${social()}</div><p class="sf-small">CA: ${b.ca?`<span class="sf-ca">${b.ca}</span>`:'coming soon'} · Prices: Hyperliquid HIP-3 stock perps (dex xyz), public API. Nothing simulated. $${b.ticker} is a memecoin on Elysium (chain 99901). It does not hold the stocks or the perps. Not financial advice.</p>`;
 const ca=d.getElementById('caValue');if(ca)ca.textContent=b.ca||'coming soon';};
 d.readyState==='loading'?d.addEventListener('DOMContentLoaded',apply):apply();})();
