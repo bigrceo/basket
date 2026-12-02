@@ -22,5 +22,5 @@ $BASKET is live on Elysium.
 
 The Mag 7 as one stock index, priced on Hyperliquid marks every 5 seconds. 24/7.
 
-CA: 0x…
+CA: 0x3a52bfe5c1c9821ea91c707467c386ae437ef500
 mag7basket.xyz · github.com/bigrceo/basket
