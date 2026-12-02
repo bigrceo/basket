@@ -20,7 +20,7 @@ function render(d){
   if(window.onBasket)try{window.onBasket(d)}catch(e){}
   cls(set('tickN',pct(d.basket)),d.basket);
   const s=[...d.rows].sort((a,b)=>b.ch-a.ch),best=s[0],worst=s[s.length-1];
-  set('proof',`<b>${big(d.vol)}</b> traded on the seven Mag 7 perps in 24h. Best today: <b>${best.t} ${pct(best.ch)}</b>. Read live from HyperCore.`);
+  set('proof',`<b>${big(d.vol)}</b> traded on the seven Mag 7 perps in 24h. Best today: <b>${best.t} ${pct(best.ch)}</b>. Read live from Hyperliquid.`);
   cls(set('sBest',pct(best.ch)),best.ch);set('sBestL',`${best.n} (${best.t}), top mover 24h`);
   cls(set('sWorst',pct(worst.ch)),worst.ch);set('sWorstL',`${worst.n} (${worst.t}), laggard 24h`);
   set('sVol',big(d.vol));

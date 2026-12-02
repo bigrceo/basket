@@ -16,13 +16,11 @@ mag7basket.xyz
 
 Which one is carrying the index today?
 
-## Tweet LIVE (épinglé)
+## Tweet LIVE (épinglé, vidéo basket-live.mp4)
 
 $BASKET is live on Elysium.
 
-Stock index of the Mag 7, priced at the HL mark every 5 seconds.
+The Mag 7 as one stock index, priced on Hyperliquid marks every 5 seconds. 24/7.
 
 CA: 0x…
-mag7basket.xyz
-
-Only one CA.
+mag7basket.xyz · github.com/bigrceo/basket
